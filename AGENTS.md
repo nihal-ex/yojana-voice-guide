@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (YojanaVaani)
+- Scheme data lives in `src/data/schemes.json`; matching rules in `src/lib/schemes.ts` `evaluate()` with tests in `src/test/schemes.test.ts`. Why: one place for demo eligibility logic, never a guarantee.
+- User state (profile, saved, checklist, chat) is kept in browser localStorage via `src/lib/store.ts` (`useSyncExternalStore`, server snapshot = defaults). Why: no accounts in the prototype; privacy notice promises data stays on device.
+- AI chat and OCR go through server functions in `src/lib/assistant.functions.ts` → `ai.server.ts` (Lovable AI Gateway, structured JSON output). Every AI path has an offline demo fallback (`extractFromText` / `nextQuestion`, sample OCR result). Why: app must work when AI is unavailable.
+- Voice uses browser Web Speech (recognition + speechSynthesis) in `src/components/speech.ts`. Why: no extra service; text input is the fallback.
+- UI copy is Hindi-first (Devanagari); never ask for Aadhaar, bank, OTP or passwords.
